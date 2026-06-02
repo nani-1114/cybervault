@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberVault | Secure Authentication Portal</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Animated Background Space Environment -->
+  <div class="space-bg">
+    <div class="stars"></div>
+    <div class="nebula-purple"></div>
+    <div class="nebula-blue"></div>
+  </div>
+
+  <!-- Custom Floating Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Global Application Shell -->
+  <main id="app-shell" class="app-shell loading">
+    <!-- Centered Glassmorphic Portal -->
+    <div id="portal-card" class="portal-card">
+      
+      <!-- Top Glowing Security Banner -->
+      <div class="portal-header">
+        <div class="portal-logo">
+          <i class="fa-solid fa-user-shield glow-icon"></i>
+        </div>
+        <h1 class="logo-text">CYBER<span>VAULT</span></h1>
+        <p class="logo-subtitle">Secure Access Gateway</p>
+      </div>
+
+      <!-- Auth Loading Spinner -->
+      <div id="global-spinner" class="spinner-overlay hidden">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Form Content Area -->
+      <div class="portal-body">
+        
+        <!-- ================= LOGIN FORM ================= -->
+        <section id="view-login" class="auth-view active">
+          <h2 class="view-title">Welcome Back</h2>
+          <p class="view-subtitle">Access your protected cosmic console</p>
+
+          <form id="form-login" novalidate>
+            <div class="input-group">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input type="text" id="login-username" required placeholder=" ">
+              <label for="login-username">Username or Email</label>
+              <div class="input-border"></div>
+            </div>
+
+            <div class="input-group">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="login-password" required placeholder=" ">
+              <label for="login-password">Password</label>
+              <button type="button" class="btn-toggle-password" tabindex="-1">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+              <div class="input-border"></div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-login-submit">
+              <span>Sign In</span>
+              <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </button>
+          </form>
+
+          <div class="auth-switch">
+            <span>Don't have an account?</span>
+            <button id="switch-to-register" class="btn-link">Register Account</button>
+          </div>
+
+
+        </section>
+
+        <!-- ================= REGISTRATION FORM ================= -->
+        <section id="view-register" class="auth-view hidden">
+          <h2 class="view-title">Create Account</h2>
+          <p class="view-subtitle">Initialize your credentials in the registry</p>
+
+          <form id="form-register" novalidate>
+            <div class="input-group">
+              <i class="fa-regular fa-user-circle input-icon"></i>
+              <input type="text" id="register-fullname" required placeholder=" ">
+              <label for="register-fullname">Full Name</label>
+              <div class="input-border"></div>
+            </div>
+
+            <div class="input-group">
+              <i class="fa-regular fa-user input-icon"></i>
+              <input type="text" id="register-username" required placeholder=" ">
+              <label for="register-username">Username</label>
+              <div class="input-border"></div>
+              <span class="input-tip">3-20 chars, letters/numbers/underscores only</span>
+            </div>
+
+            <div class="input-group">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input type="email" id="register-email" required placeholder=" ">
+              <label for="register-email">Email Address</label>
+              <div class="input-border"></div>
+            </div>
+
+            <div class="input-group">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="register-password" required placeholder=" ">
+              <label for="register-password">Password</label>
+              <button type="button" class="btn-toggle-password" tabindex="-1">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+              <div class="input-border"></div>
+            </div>
+
+            <!-- Password strength validator -->
+            <div class="password-strength-meter">
+              <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+              <span class="strength-text" id="strength-text">Password Strength</span>
+            </div>
+
+            <div class="input-group">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="register-confirm-password" required placeholder=" ">
+              <label for="register-confirm-password">Confirm Password</label>
+              <div class="input-border"></div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-register-submit">
+              <span>Create Account</span>
+              <i class="fa-solid fa-user-plus"></i>
+            </button>
+          </form>
+
+          <div class="auth-switch">
+            <span>Already have an credentials?</span>
+            <button id="switch-to-login" class="btn-link">Back to Sign In</button>
+          </div>
+        </section>
+
+        <!-- ================= PROTECTED DASHBOARD VIEW ================= -->
+        <section id="view-dashboard" class="auth-view hidden">
+          <!-- User Profile Bar -->
+          <div class="dashboard-user-bar">
+            <div class="user-avatar-circle" id="user-avatar">
+              <span id="user-avatar-initials">U</span>
+            </div>
+            <div class="user-welcome-info">
+              <span class="welcome-text">Greetings, Agent</span>
+              <h3 class="user-profile-name" id="user-display-name">Username</h3>
+              <div class="user-role-tag" id="user-display-role">User</div>
+            </div>
+            <button id="btn-logout" class="btn-logout" title="Terminate Session">
+              <i class="fa-solid fa-power-off"></i>
+            </button>
+          </div>
+
+          <!-- Quick Navigation tabs (shown only if Admin to toggle panels) -->
+          <div id="admin-tab-nav" class="tab-nav hidden">
+            <button id="tab-btn-dashboard" class="tab-btn active">
+              <i class="fa-solid fa-solar-panel"></i> Dashboard
+            </button>
+            <button id="tab-btn-admin" class="tab-btn">
+              <i class="fa-solid fa-user-gear"></i> Admin Console
+            </button>
+          </div>
+
+          <div class="tab-content-container">
+            <!-- Subview: General Dashboard Content -->
+            <div id="subview-dashboard" class="tab-subview active">
+              <div class="dashboard-stats-grid">
+                <div class="stat-card">
+                  <div class="stat-icon purple"><i class="fa-regular fa-clock"></i></div>
+                  <div class="stat-data">
+                    <span class="stat-value" id="dashboard-session-time">1h 00m</span>
+                    <span class="stat-label">Remaining Session</span>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon blue"><i class="fa-solid fa-shield-halved"></i></div>
+                  <div class="stat-data">
+                    <span class="stat-value">Active</span>
+                    <span class="stat-label">Security Shield</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Secure Storage Simulation Vault -->
+              <div class="vault-container">
+                <div class="vault-header">
+                  <i class="fa-solid fa-vault vault-icon"></i>
+                  <h4>Cosmic Encryption Vault</h4>
+                </div>
+                <p class="vault-info">This secure dynamic resource is rendered only for authenticated sessions. Token stored inside secure HttpOnly cookie.</p>
+                <div class="vault-code-block">
+                  <span class="vault-key">SESSION_ID</span><span class="vault-val" id="vault-session-id">LOADING...</span>
+                  <span class="vault-key">ROLE_PERMS</span><span class="vault-val" id="vault-role-perms">LOADING...</span>
+                  <span class="vault-key">ENCR_HASH</span><span class="vault-val">AES_256_GCM::[VERIFIED]</span>
+                </div>
+                <button class="btn-secondary" id="btn-vault-ping">
+                  <i class="fa-solid fa-network-wired"></i> Ping Secure Endpoint
+                </button>
+              </div>
+            </div>
+
+            <!-- Subview: Admin Panel User Management (Restricted Route) -->
+            <div id="subview-admin" class="tab-subview">
+              <div class="admin-panel-header">
+                <h4 class="admin-title"><i class="fa-solid fa-user-lock"></i> Registry Database</h4>
+                <span class="admin-count-badge" id="admin-user-count">0 Agents</span>
+              </div>
+              <p class="admin-info">Perform standard role elevation, demotion, or registration terminations. System bootstrap accounts are fully locked against demotion/deletion.</p>
+
+              <!-- Users list Table -->
+              <div class="table-scroll-container">
+                <table class="users-table" id="users-table">
+                  <thead>
+                    <tr>
+                      <th>Agent</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th style="text-align: right;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-table-body">
+                    <!-- Dynamic rendering -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Secure Footer -->
+      <footer class="portal-footer">
+        <p><i class="fa-solid fa-lock"></i> Encrypted RSA-4096 Secure Socket Channel</p>
+      </footer>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
